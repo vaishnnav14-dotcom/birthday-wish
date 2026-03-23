@@ -1,0 +1,150 @@
+#letterBox {
+    margin-top: 20px;
+    animation: fadeIn 1s ease;
+}
+
+.envelope {
+    font-size: 60px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite, glowPulse 2s infinite alternate;
+}
+
+/* Bounce */
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* Glow pulse */
+@keyframes glowPulse {
+    from { text-shadow: 0 0 5px #fff; }
+    to { text-shadow: 0 0 20px #ff1493; }
+}
+
+#messageBox {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 1s ease, floatBox 3s ease-in-out infinite;
+}
+
+#messageBox p {
+    font-size: 18px;
+    color: white;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Floating message box */
+@keyframes floatBox {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* 🎈 Balloon animation */
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    width: 40px;
+    height: 50px;
+    border-radius: 50%;
+    animation: floatUp 6s linear infinite, sway 2s ease-in-out infinite;
+    z-index: 1;
+}
+
+/* Balloon string */
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 40px;
+    background: white;
+    left: 50%;
+    top: 50px;
+    transform: translateX(-50%);
+}
+
+/* Floating up */
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Side sway (NEW ✨) */
+@keyframes sway {
+    0%,100% { margin-left: 0; }
+    50% { margin-left: 20px; }
+}
+
+/* 🎊 Confetti (extra animation) */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: red;
+    top: -10px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+/* full screen message */
+#fullMessage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.5s;
+}
+
+/* active state */
+#fullMessage.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* message box */
+.messageContent {
+    max-width: 80%;
+    background: rgba(255,255,255,0.2);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    animation: zoomIn 0.6s ease;
+}
+
+/* text */
+.messageContent p {
+    font-size: 22px;
+    color: white;
+    white-space: pre-line;
+}
+
+/* animation */
+@keyframes zoomIn {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

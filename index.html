@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+/* center content */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    z-index: 10;
+}
+
+/* typing text */
+#type {
+    font-size: 2.5rem;
+    border-right: 3px solid white;
+}
+
+/* glow */
+.glow {
+    font-size: 2.5rem;
+    margin-top: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 30px #ff1493; }
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 25px;
+    background: #ff1493;
+    color: white;
+    cursor: pointer;
+}
+
+/* 💌 envelope */
+.envelope {
+    font-size: 60px;
+    cursor: pointer;
+    margin-top: 20px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* message */
+#messageBox {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* 🎈 balloons */
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    width: 40px;
+    height: 50px;
+    border-radius: 50%;
+    animation: floatUp linear forwards;
+}
+
+.balloon::after {
+    content: "";
+    width: 2px;
+    height: 40px;
+    background: white;
+    position: absolute;
+    top: 50px;
+    left: 50%;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120vh); }
+}
+
+/* 🎊 confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    from { transform: translateY(0); }
+    to { transform: translateY(110vh); }
+}
+
+/* 🎆 fireworks canvas */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+    <div id="type"></div>
+    <div class="glow">Bhavadharini</div>
+    <div class="glow">you are so special</div>
+
+    <button onclick="startSurprise()">Tap for Surprise 🎁</button>
+
+    <div id="letterBox" style="display:none;">
+        <div class="envelope" onclick="openLetter()">💌</div>
+    </div>
+
+    <div id="messageBox" style="display:none;">
+        <p id="secretText"></p>
+    </div>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<script>
+
+/* typing */
+const text = "Happy Birthday 🎂💖";
+let i = 0;
+function typing() {
+    if (i < text.length) {
+        document.getElementById("type").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 80);
+    }
+}
+typing();
+
+/* surprise */
+let started = false;
+function startSurprise() {
+    document.getElementById("music").play();
+    document.getElementById("letterBox").style.display = "block";
+
+    if (!started) {
+        started = true;
+        setInterval(createBalloon, 500);
+        setInterval(createConfetti, 200);
+        launchFireworks();
+    }
+}
+
+/* message */
+function openLetter() {
+    const msg = `Dear Bhavadharini 💖
+
+Happy Birthday to someone truly special! 🎂
+You are Sweet, Loyal, My rock, and I'm so grateful to have you in my life.
+You bring so much warmth and sweetness into my life. Every moment with you is precious.
+On your special day, I wish you all the happiness, love, and joy that you deserve. May this year bring you countless beautiful moments and wonderful memories.
+Here's to celebrating you today and always.
+With love and best wishes,
+Your Special Someone
+
+❤️ Forever Yours`;
+
+    document.getElementById("messageBox").style.display = "block";
+
+    let i = 0;
+    const textArea = document.getElementById("secretText");
+    textArea.innerHTML = "";
+
+    function typeMsg() {
+        if (i < msg.length) {
+            textArea.innerHTML += msg.charAt(i);
+            i++;
+            setTimeout(typeMsg, 40);
+        }
+    }
+
+    typeMsg();
+}
+
+/* balloons */
+function createBalloon() {
+    const b = document.createElement("div");
+    b.className = "balloon";
+
+    b.style.left = Math.random() * window.innerWidth + "px";
+    b.style.background = ["red","blue","green","pink"][Math.floor(Math.random()*4)];
+    b.style.animationDuration = (Math.random()*3+4)+"s";
+
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),7000);
+}
+
+/* confetti */
+function createConfetti() {
+    const c = document.createElement("div");
+    c.className = "confetti";
+
+    c.style.left = Math.random() * window.innerWidth + "px";
+    c.style.background = ["yellow","white","cyan","lime"][Math.floor(Math.random()*4)];
+    c.style.animationDuration = (Math.random()*3+3)+"s";
+
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+}
+
+/* fireworks */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function launchFireworks() {
+    setInterval(() => {
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: canvas.width/2,
+                y: canvas.height/2,
+                angle: Math.random()*2*Math.PI,
+                speed: Math.random()*5+2
+            });
+        }
+    }, 800);
+}
+
+function animate() {
+    ctx.fillStyle="rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,i)=>{
+        p.x+=Math.cos(p.angle)*p.speed;
+        p.y+=Math.sin(p.angle)*p.speed;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,2,0,Math.PI*2);
+        ctx.fillStyle="white";
+        ctx.fill();
+
+        if(p.x<0||p.y<0||p.x>canvas.width||p.y>canvas.height){
+            particles.splice(i,1);
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+</script>
+
+</body>
+</html>
